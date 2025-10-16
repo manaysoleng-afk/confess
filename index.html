@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catch the Heart</title>
+<style>
+  body{height:100vh;margin:0;display:flex;align-items:center;justify-content:center;background:#071124;color:#eaf4ff;font-family:system-ui,Segoe UI,Roboto}
+  #game{position:relative;width:90vw;max-width:600px;height:420px;border-radius:14px;background:linear-gradient(180deg,#071427,#081826);box-shadow:0 10px 30px rgba(2,6,23,0.6);overflow:hidden}
+  .heart{position:absolute;font-size:42px;cursor:pointer;user-select:none;transition:transform .12s}
+  .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;text-align:center;background:linear-gradient(0deg, rgba(2,6,23,0.55), rgba(2,6,23,0.2));backdrop-filter: blur(4px);display:none}
+  .msg.show{display:flex}
+  button{margin-top:12px;padding:8px 12px;border-radius:10px;border:0;background:#ff778f;color:white;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+  <div id="game" aria-label="mini game area">
+    <div id="heart" class="heart">💖</div>
+    <div id="msg" class="msg">
+      <h2 style="margin:0 0 8px">Nakuha mo ako!</h2>
+      <p style="margin:0 0 8px">Alam mo, gusto talaga kita — pwedeng makilala pa kita ng mas mabuti?</p>
+      <button id="restart">Play again</button>
+    </div>
+  </div>
+
+<script>
+  const game = document.getElementById('game');
+  const heart = document.getElementById('heart');
+  const msg = document.getElementById('msg');
+  const restart = document.getElementById('restart');
+
+  const pad = 20;
+  const wobble = () => (Math.random()*24 - 12);
+
+  function placeHeart(){
+    const gw = game.clientWidth, gh = game.clientHeight;
+    const x = Math.random() * (gw - 80) + 20;
+    const y = Math.random() * (gh - 80) + 20;
+    heart.style.left = x + 'px';
+    heart.style.top = y + 'px';
+    heart.style.transform = `rotate(${wobble()}deg)`;
+  }
+
+  let interval;
+  function start(){
+    msg.classList.remove('show');
+    placeHeart();
+    clearInterval(interval);
+    interval = setInterval(placeHeart, 900);
+  }
+
+  heart.addEventListener('click', () => {
+    clearInterval(interval);
+    heart.style.transform = 'scale(1.35)';
+    setTimeout(()=> heart.style.transform='scale(1)',120);
+    msg.classList.add('show');
+  });
+
+  restart.addEventListener('click', start);
+  window.addEventListener('load', start);
+  window.addEventListener('resize', start);
+</script>
+</body>
+</html>
